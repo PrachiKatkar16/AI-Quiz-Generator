@@ -1,0 +1,521 @@
+// Color Variables
+$primary-color: #6366f1;
+$primary-hover: #4f46e5;
+$secondary-color: #8b5cf6;
+$success-color: #10b981;
+$error-color: #ef4444;
+$warning-color: #f59e0b;
+$text-dark: #1f2937;
+$text-light: #6b7280;
+$border-color: #e5e7eb;
+$background-color: #f9fafb;
+$white: #ffffff;
+
+// Font Variables
+$font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$font-size-base: 1rem;
+$font-size-sm: 0.875rem;
+$font-size-lg: 1.125rem;
+
+// Spacing
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+$spacing-2xl: 3rem;
+
+// Breakpoints
+$mobile: 480px;
+$tablet: 768px;
+
+// Transitions
+$transition-smooth: all 0.3s ease-in-out;
+
+/* ==================== Upload Container ==================== */
+.upload-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: $spacing-md;
+  font-family: $font-primary;
+
+  @media (max-width: $mobile) {
+    padding: $spacing-sm;
+  }
+}
+
+/* ==================== Upload Wrapper ==================== */
+.upload-wrapper {
+  width: 100%;
+  max-width: 600px;
+}
+
+/* ==================== Upload Box ==================== */
+.upload-box {
+  background: $white;
+  border-radius: 12px;
+  padding: $spacing-2xl;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.5s ease-out;
+
+  @media (max-width: $tablet) {
+    padding: $spacing-xl;
+  }
+
+  @media (max-width: $mobile) {
+    padding: $spacing-lg;
+    border-radius: 8px;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== Upload Header ==================== */
+.upload-header {
+  text-align: center;
+  margin-bottom: $spacing-2xl;
+}
+
+.upload-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0 0 $spacing-md 0;
+
+  @media (max-width: $tablet) {
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: $mobile) {
+    font-size: 1.25rem;
+  }
+}
+
+.upload-subtitle {
+  font-size: $font-size-base;
+  color: $text-light;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ==================== Upload Form ==================== */
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+/* ==================== Drag and Drop Area ==================== */
+.drag-drop-area {
+  border: 2px dashed $border-color;
+  border-radius: 8px;
+  padding: $spacing-2xl;
+  text-align: center;
+  cursor: pointer;
+  transition: $transition-smooth;
+  background: $background-color;
+
+  &:hover {
+    border-color: $primary-color;
+    background: rgba($primary-color, 0.05);
+  }
+
+  &.active {
+    border-color: $primary-color;
+    background: rgba($primary-color, 0.1);
+    transform: scale(1.02);
+  }
+
+  @media (max-width: $tablet) {
+    padding: $spacing-xl;
+  }
+
+  @media (max-width: $mobile) {
+    padding: $spacing-lg;
+  }
+}
+
+.upload-icon {
+  width: 48px;
+  height: 48px;
+  color: $primary-color;
+  margin-bottom: $spacing-md;
+  opacity: 0.8;
+}
+
+.upload-text {
+  margin-bottom: $spacing-md;
+}
+
+.upload-main-text {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  color: $text-dark;
+  margin: 0 0 $spacing-sm 0;
+}
+
+.upload-sub-text {
+  font-size: $font-size-sm;
+  color: $text-light;
+  margin: $spacing-sm 0;
+}
+
+.file-input {
+  display: none;
+}
+
+.browse-button {
+  display: inline-block;
+  padding: $spacing-sm $spacing-lg;
+  background: $primary-color;
+  color: $white;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition-smooth;
+  font-size: $font-size-sm;
+
+  &:hover {
+    background: $primary-hover;
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.file-requirements {
+  font-size: $font-size-sm;
+  color: $text-light;
+  margin: $spacing-md 0 0 0;
+}
+
+/* ==================== File List ==================== */
+.file-list {
+  background: $background-color;
+  border-radius: 8px;
+  padding: $spacing-lg;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.file-list-title {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $text-dark;
+  margin: 0 0 $spacing-md 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md;
+  background: $white;
+  border-radius: 6px;
+  border: 1px solid $border-color;
+  transition: $transition-smooth;
+
+  &:hover {
+    border-color: $primary-color;
+    box-shadow: 0 2px 8px rgba($primary-color, 0.1);
+  }
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-icon {
+  width: 32px;
+  height: 32px;
+  color: $secondary-color;
+  flex-shrink: 0;
+}
+
+.file-details {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  min-width: 0;
+}
+
+.file-name {
+  font-size: $font-size-base;
+  font-weight: 500;
+  color: $text-dark;
+  word-break: break-word;
+}
+
+.file-size {
+  font-size: $font-size-sm;
+  color: $text-light;
+}
+
+.remove-button {
+  background: transparent;
+  border: none;
+  color: $error-color;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: $spacing-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: $transition-smooth;
+  flex-shrink: 0;
+
+  &:hover {
+    background: rgba($error-color, 0.1);
+    color: darken($error-color, 10%);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ==================== Upload Button ==================== */
+.upload-button {
+  padding: $spacing-md;
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+  color: $white;
+  border: none;
+  border-radius: 6px;
+  font-size: $font-size-base;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition-smooth;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba($primary-color, 0.3);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* ==================== Messages ==================== */
+.upload-error {
+  padding: $spacing-md;
+  background: rgba($error-color, 0.1);
+  border-left: 4px solid $error-color;
+  border-radius: 4px;
+  color: darken($error-color, 20%);
+  font-size: $font-size-sm;
+  animation: slideDown 0.3s ease-out;
+}
+
+.upload-success {
+  padding: $spacing-md;
+  background: rgba($success-color, 0.1);
+  border-left: 4px solid $success-color;
+  border-radius: 4px;
+  color: darken($success-color, 20%);
+  font-size: $font-size-sm;
+  animation: slideDown 0.3s ease-out;
+}
+
+/* ==================== Upload Footer ==================== */
+.upload-footer {
+  text-align: center;
+  padding-top: $spacing-lg;
+  border-top: 1px solid $border-color;
+}
+
+.upload-footer p {
+  font-size: $font-size-sm;
+  color: $text-light;
+  margin: 0;
+}
+
+.footer-link {
+  color: $primary-color;
+  text-decoration: none;
+  font-weight: 600;
+  transition: $transition-smooth;
+
+  &:hover {
+    color: $primary-hover;
+    text-decoration: underline;
+  }
+}
+
+/* ==================== Responsive Design ==================== */
+@media (max-width: $tablet) {
+  .upload-wrapper {
+    max-width: 100%;
+  }
+
+  .drag-drop-area {
+    padding: $spacing-xl;
+  }
+
+  .file-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-md;
+  }
+
+  .file-info {
+    width: 100%;
+  }
+
+  .remove-button {
+    align-self: flex-end;
+    margin-top: $spacing-sm;
+  }
+}
+
+@media (max-width: $mobile) {
+  .upload-container {
+    padding: $spacing-sm;
+  }
+
+  .upload-box {
+    padding: $spacing-lg;
+  }
+
+  .upload-title {
+    font-size: 1.25rem;
+  }
+
+  .drag-drop-area {
+    padding: $spacing-lg;
+  }
+
+  .upload-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .upload-main-text {
+    font-size: $font-size-base;
+  }
+
+  .browse-button {
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+  }
+}
+
+.question-results {
+  margin-top: $spacing-2xl;
+}
+
+.question-results-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin-bottom: $spacing-lg;
+}
+
+.questions-grid {
+  display: grid;
+  gap: $spacing-lg;
+}
+
+.question-card {
+  background: $white;
+  border-radius: 12px;
+  padding: $spacing-lg;
+  border: 1px solid $border-color;
+}
+
+.question-title {
+  font-size: $font-size-base;
+  color: $text-dark;
+  margin: 0 0 $spacing-sm 0;
+}
+
+.option-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: $spacing-sm;
+}
+
+.option-item {
+  padding: $spacing-sm $spacing-md;
+  border-radius: 8px;
+  background: $background-color;
+  color: $text-dark;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  border: 1px solid transparent;
+  transition: $transition-smooth;
+}
+
+.option-item.correct {
+  border-color: $success-color;
+  background: rgba($success-color, 0.1);
+}
+
+.option-label {
+  min-width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: $primary-color;
+  color: $white;
+  font-size: $font-size-sm;
+  font-weight: 700;
+}
+
+@media (max-width: $tablet) {
+  .questions-grid {
+    grid-template-columns: 1fr;
+  }
+}
