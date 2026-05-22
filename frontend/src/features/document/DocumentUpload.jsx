@@ -9,6 +9,9 @@ export default function DocumentUpload() {
   const [error, setError] = useState('');
   const [uploading, setUploading] = useState(false);
   const [questions, setQuestions] = useState([]);
+  const [selectedAnswers, setSelectedAnswers] = useState({});
+  const [score, setScore] = useState(null);
+  const [submittedQuiz, setSubmittedQuiz] = useState(false);
 
   const acceptedFormats = ['.pdf', '.docx'];
   const maxFileSize = 10 * 1024 * 1024; // 10MB
@@ -68,7 +71,33 @@ export default function DocumentUpload() {
   const removeFile = (index) => {
     setFiles((prev) => prev.filter((_, i) => i !== index));
   };
+  const handleAnswerSelect = (questionIndex, optionIndex) => {
+  if (submittedQuiz) return;
 
+  setSelectedAnswers((prev) => ({
+    ...prev,
+    [questionIndex]: optionIndex,
+  }));
+};
+
+const handleQuizSubmit = () => {
+  let totalScore = 0;
+
+  questions.forEach((question, index) => {
+    if (selectedAnswers[index] === question.correctIndex) {
+      totalScore++;
+    }
+  });
+
+  setScore(totalScore);
+  setSubmittedQuiz(true);
+};
+
+const resetQuiz = () => {
+  setSelectedAnswers({});
+  setScore(null);
+  setSubmittedQuiz(false);
+};
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -227,34 +256,81 @@ export default function DocumentUpload() {
           </form>
 
           {questions.length > 0 && (
-            <div className="question-results">
-              <h2 className="question-results-title">Generated MCQ Questions</h2>
-              <div className="questions-grid">
-                {questions.map((question, index) => (
-                  <div key={index} className="question-card">
-                    <h3 className="question-title">
-                      {index + 1}. {question.question}
-                    </h3>
-                    <ul className="option-list">
-                      {question.options.map((option, optionIndex) => (
-                        <li
-                          key={optionIndex}
-                          className={`option-item ${
-                            optionIndex === question.correctIndex ? 'correct' : ''
-                          }`}
-                        >
-                          <span className="option-label">
-                            {String.fromCharCode(65 + optionIndex)}
-                          </span>
-                          {option}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+  <div className="question-results">
+    <h2 className="question-results-title">
+      Generated MCQ Questions
+    </h2>
+
+    <div className="questions-grid">
+      {questions.map((question, index) => (
+        <div key={index} className="question-card">
+          <h3 className="question-title">
+            {index + 1}. {question.question}
+          </h3>
+
+          <ul className="option-list">
+            {question.options.map((option, optionIndex) => {
+              const isSelected =
+                selectedAnswers[index] === optionIndex;
+
+              const isCorrect =
+                optionIndex === question.correctIndex;
+
+              const isWrongSelected =
+                submittedQuiz &&
+                isSelected &&
+                !isCorrect;
+
+              return (
+                <li
+                  key={optionIndex}
+                  className={`option-item
+                    ${isSelected ? 'selected' : ''}
+                    ${submittedQuiz && isCorrect ? 'correct' : ''}
+                    ${isWrongSelected ? 'wrong' : ''}
+                  `}
+                  onClick={() =>
+                    handleAnswerSelect(index, optionIndex)
+                  }
+                >
+                  <span className="option-label">
+                    {String.fromCharCode(65 + optionIndex)}
+                  </span>
+
+                  {option}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div className="quiz-actions">
+      {!submittedQuiz ? (
+        <button
+          className="submit-quiz-button"
+          onClick={handleQuizSubmit}
+        >
+          Submit Quiz
+        </button>
+      ) : (
+        <div className="score-section">
+          <h2>
+            Your Score: {score} / {questions.length}
+          </h2>
+
+          <button
+            className="retry-button"
+            onClick={resetQuiz}
+          >
+            Retry Quiz
+          </button>
+        </div>
+      )}
+    </div>
+  </div>
+)}
 
           {/* Footer */}
           <div className="upload-footer">
